@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-graveyard"
+version = "0.2.0"
+description = "Warns you when a change was already tried and rolled back."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "numpy>=1.26", "scikit-learn>=1.4", "scipy>=1.11", "joblib>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+neural = ["sentence-transformers>=3"]
+
+[project.scripts]
+graveyard = "graveyard.cli:main"
+
+[tool.setuptools]
+packages = ["graveyard"]
+
+[tool.setuptools.package-data]
+graveyard = ["web/*", "models/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

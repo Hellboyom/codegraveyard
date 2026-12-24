@@ -1,0 +1,33 @@
+name: Code Graveyard
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    # Fork pull requests get a read-only token and cannot be commented on.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.base.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Compare this change with past reverts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr diff "$NUMBER" > "$RUNNER_TEMP/pr.diff"
+          # A history with no reverts is normal, not a failed build.
+          graveyard --db "$RUNNER_TEMP/g.db" index . || exit 0
+          graveyard --db "$RUNNER_TEMP/g.db" check --diff "$RUNNER_TEMP/pr.diff" -- "$TITLE" > "$RUNNER_TEMP/report.md" || exit 0
+          if grep -q "rolled back before" "$RUNNER_TEMP/report.md"; then
+            gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/report.md"
+          fi

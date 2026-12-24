@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Graveyard</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="#"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V9a8 8 0 0 1 16 0v14z"/><path d="M7 10h6M10 7v8" class="cut"/></svg>Code Graveyard</a>
+    <div class="where"><select id="repo" aria-label="Repository"></select><p class="scope" id="scope">Loading history…</p></div>
+  </header>
+  <main>
+    <aside>
+      <form id="form">
+        <label for="desc">What are you about to change?</label>
+        <textarea id="desc" rows="6" placeholder="Describe the change, or paste a diff."></textarea>
+        <label for="files">Files you expect to touch <span>optional</span></label>
+        <input id="files" autocomplete="off" spellcheck="false" placeholder="django/utils/http.py">
+        <button type="submit">Check the history <kbd>Ctrl ↵</kbd></button>
+      </form>
+      <div class="examples" id="examples">
+        <h2>Try one</h2>
+        <button type="button" data-d="Parse header parameters with the stdlib email Message class instead of our own parser" data-f="django/utils/http.py">Replace the header parser with the standard library</button>
+        <button type="button" data-d="Skip deferred foreign keys when building admin changelist joins" data-f="django/contrib/admin/views/main.py">Skip deferred joins in the admin list</button>
+        <button type="button" data-d="Add a coverage workflow that comments a coverage summary on pull requests" data-f="">Post coverage on pull requests</button>
+      </div>
+    </aside>
+    <section id="view" aria-live="polite"></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

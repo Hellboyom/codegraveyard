@@ -1,0 +1,236 @@
+{
+  "repositories": [
+    "django",
+    "cpython",
+    "ansible",
+    "pandas",
+    "scikit-learn",
+    "numpy",
+    "pytest",
+    "pip",
+    "sqlalchemy",
+    "flask"
+  ],
+  "held_out": {
+    "django": {
+      "ranking": {
+        "bm25": {
+          "n": 35,
+          "recall@1": 0.857,
+          "recall@3": 0.886,
+          "recall@10": 0.971,
+          "mrr": 0.888
+        },
+        "bm25+lsa": {
+          "n": 35,
+          "recall@1": 0.886,
+          "recall@3": 0.943,
+          "recall@10": 1.0,
+          "mrr": 0.915
+        },
+        "bm25+lsa+files": {
+          "n": 35,
+          "recall@1": 0.857,
+          "recall@3": 0.943,
+          "recall@10": 0.971,
+          "mrr": 0.899
+        },
+        "logistic": {
+          "n": 35,
+          "recall@1": 0.914,
+          "recall@3": 0.971,
+          "recall@10": 0.971,
+          "mrr": 0.935
+        },
+        "boosted_trees": {
+          "n": 35,
+          "recall@1": 0.886,
+          "recall@3": 0.971,
+          "recall@10": 0.971,
+          "mrr": 0.921
+        }
+      },
+      "ranking_different_title": {
+        "bm25": {
+          "n": 28,
+          "recall@1": 0.821,
+          "recall@3": 0.857,
+          "recall@10": 0.964,
+          "mrr": 0.86
+        },
+        "bm25+lsa": {
+          "n": 28,
+          "recall@1": 0.857,
+          "recall@3": 0.929,
+          "recall@10": 1.0,
+          "mrr": 0.894
+        },
+        "bm25+lsa+files": {
+          "n": 28,
+          "recall@1": 0.821,
+          "recall@3": 0.929,
+          "recall@10": 0.964,
+          "mrr": 0.874
+        },
+        "logistic": {
+          "n": 28,
+          "recall@1": 0.893,
+          "recall@3": 0.964,
+          "recall@10": 0.964,
+          "mrr": 0.919
+        },
+        "boosted_trees": {
+          "n": 28,
+          "recall@1": 0.857,
+          "recall@3": 0.964,
+          "recall@10": 0.964,
+          "mrr": 0.902
+        }
+      },
+      "warning": {
+        "logistic": {
+          "threshold": 0.259,
+          "caught": 0.686,
+          "false_warnings": 0.033
+        },
+        "boosted_trees": {
+          "threshold": 0.249,
+          "caught": 0.657,
+          "false_warnings": 0.047
+        }
+      },
+      "recall@3_gain": {
+        "value": 0.029,
+        "ci95": [
+          0.0,
+          0.086
+        ]
+      }
+    },
+    "cpython": {
+      "ranking": {
+        "bm25": {
+          "n": 329,
+          "recall@1": 0.59,
+          "recall@3": 0.653,
+          "recall@10": 0.739,
+          "mrr": 0.639
+        },
+        "bm25+lsa": {
+          "n": 329,
+          "recall@1": 0.587,
+          "recall@3": 0.687,
+          "recall@10": 0.757,
+          "mrr": 0.65
+        },
+        "bm25+lsa+files": {
+          "n": 329,
+          "recall@1": 0.568,
+          "recall@3": 0.699,
+          "recall@10": 0.766,
+          "mrr": 0.647
+        },
+        "logistic": {
+          "n": 329,
+          "recall@1": 0.602,
+          "recall@3": 0.705,
+          "recall@10": 0.763,
+          "mrr": 0.666
+        },
+        "boosted_trees": {
+          "n": 329,
+          "recall@1": 0.571,
+          "recall@3": 0.693,
+          "recall@10": 0.742,
+          "mrr": 0.643
+        }
+      },
+      "ranking_different_title": {
+        "bm25": {
+          "n": 309,
+          "recall@1": 0.563,
+          "recall@3": 0.631,
+          "recall@10": 0.722,
+          "mrr": 0.616
+        },
+        "bm25+lsa": {
+          "n": 309,
+          "recall@1": 0.56,
+          "recall@3": 0.667,
+          "recall@10": 0.741,
+          "mrr": 0.627
+        },
+        "bm25+lsa+files": {
+          "n": 309,
+          "recall@1": 0.54,
+          "recall@3": 0.68,
+          "recall@10": 0.751,
+          "mrr": 0.624
+        },
+        "logistic": {
+          "n": 309,
+          "recall@1": 0.576,
+          "recall@3": 0.686,
+          "recall@10": 0.748,
+          "mrr": 0.644
+        },
+        "boosted_trees": {
+          "n": 309,
+          "recall@1": 0.544,
+          "recall@3": 0.673,
+          "recall@10": 0.725,
+          "mrr": 0.62
+        }
+      },
+      "warning": {
+        "logistic": {
+          "threshold": 0.04,
+          "caught": 0.395,
+          "false_warnings": 0.043
+        },
+        "boosted_trees": {
+          "threshold": 0.034,
+          "caught": 0.334,
+          "false_warnings": 0.037
+        }
+      },
+      "recall@3_gain": {
+        "value": 0.006,
+        "ci95": [
+          -0.009,
+          0.024
+        ]
+      }
+    }
+  },
+  "examples": {
+    "django": 35,
+    "cpython": 329,
+    "ansible": 13,
+    "pandas": 0,
+    "scikit-learn": 2,
+    "numpy": 1,
+    "pytest": 4,
+    "pip": 1,
+    "sqlalchemy": 4,
+    "flask": 0
+  },
+  "weights": {
+    "bm25_relative": 0.47,
+    "word_coverage": 0.5,
+    "similarity": 1.1,
+    "similarity_relative": -0.1,
+    "path_overlap": 0.5,
+    "name_overlap": -0.45,
+    "folder_overlap": 0.38,
+    "title_in_query": 0.15,
+    "query_in_doc": -0.45,
+    "rank_prior": -0.08,
+    "bm25_margin": 0.06,
+    "attempt_breadth": 0.09,
+    "query_length": 0.09
+  },
+  "shipped": "logistic",
+  "shipped_threshold": 0.259,
+  "seconds": 1780
+}
